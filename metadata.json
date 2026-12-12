@@ -1,0 +1,6 @@
+{
+  "name": "SANAM AI",
+  "description": "Multilingual AI assistant with animated 3D AI girl and robot companion, voice assistant, remote control panel, WhatsApp support, and private Gemini API settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

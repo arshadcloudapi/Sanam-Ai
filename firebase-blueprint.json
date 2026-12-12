@@ -1,0 +1,319 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated SANAM AI user profile and personal assistant preferences",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in profile and greetings"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address (private to owner)"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["ENGLISH", "URDU", "ROMAN_URDU"],
+          "description": "Active conversation and UI assistant language"
+        },
+        "voiceEnabled": {
+          "type": "boolean",
+          "description": "Whether AI spoken voice responses are enabled"
+        },
+        "speechRate": {
+          "type": "number",
+          "description": "TTS speaking rate multiplier between 0.5 and 2.0"
+        },
+        "aiCharacterMode": {
+          "type": "string",
+          "enum": ["DUO", "AI_GIRL", "ROBOT"],
+          "description": "Selected companion focus on the stage"
+        },
+        "hasPersonalApiKey": {
+          "type": "boolean",
+          "description": "Whether the user has saved a personal Gemini API key"
+        },
+        "apiKeyLastFour": {
+          "type": "string",
+          "description": "Masked last 4 characters of user API key for display"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "preferredLanguage",
+        "voiceEnabled",
+        "speechRate",
+        "aiCharacterMode",
+        "hasPersonalApiKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateApiSetting": {
+      "title": "PrivateApiSetting",
+      "description": "Per-user private encrypted Gemini API key settings and connection state",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "encryptedKeyBlob": {
+          "type": "string",
+          "description": "Client-side AES-GCM encrypted Gemini API key payload for private restore"
+        },
+        "keyHint": {
+          "type": "string",
+          "description": "Masked display hint for the saved key"
+        },
+        "connectionStatus": {
+          "type": "string",
+          "enum": ["NOT_TESTED", "CONNECTED", "INVALID_KEY", "QUOTA_EXCEEDED", "ERROR"],
+          "description": "Latest verified connection status of the personal API key"
+        },
+        "usePersonalKey": {
+          "type": "boolean",
+          "description": "Whether to route AI requests through the personal API key"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "encryptedKeyBlob",
+        "keyHint",
+        "connectionStatus",
+        "usePersonalKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A persistent AI conversation session belonging to a user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ENGLISH", "URDU", "ROMAN_URDU"],
+          "description": "Primary language of this session"
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview of the latest message"
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of messages in this conversation"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "language",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual message inside a user's chat session",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Parent chat session document ID"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "ASSISTANT"],
+          "description": "Sender role"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ENGLISH", "URDU", "ROMAN_URDU"],
+          "description": "Language of the message"
+        },
+        "modelSource": {
+          "type": "string",
+          "enum": ["FIREBASE_AI", "PERSONAL_GEMINI_KEY", "SYSTEM"],
+          "description": "Which Gemini backend generated this response"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "sessionId",
+        "role",
+        "text",
+        "language",
+        "modelSource",
+        "createdAt"
+      ]
+    },
+    "AppPublicConfig": {
+      "title": "AppPublicConfig",
+      "description": "Remote application updates, announcements, and feature flags managed by ARSHAD ADMIN PANEL",
+      "type": "object",
+      "properties": {
+        "latestVersionCode": {
+          "type": "integer",
+          "description": "Latest published Android versionCode"
+        },
+        "latestVersionName": {
+          "type": "string",
+          "description": "Latest published versionName"
+        },
+        "mandatoryUpdate": {
+          "type": "boolean",
+          "description": "Whether updating to latestVersionCode is required"
+        },
+        "whatsNew": {
+          "type": "string",
+          "description": "Release notes for the latest update"
+        },
+        "apkDownloadUrl": {
+          "type": "string",
+          "description": "HTTPS URL for secure APK distribution"
+        },
+        "announcementActive": {
+          "type": "boolean",
+          "description": "Whether an admin announcement banner is active"
+        },
+        "announcementTitle": {
+          "type": "string",
+          "description": "Announcement headline"
+        },
+        "announcementMessage": {
+          "type": "string",
+          "description": "Announcement body text"
+        },
+        "voiceEnabled": {
+          "type": "boolean",
+          "description": "Remote feature flag for Voice Assistant"
+        },
+        "whatsappEnabled": {
+          "type": "boolean",
+          "description": "Remote feature flag for WhatsApp integration"
+        },
+        "whatsappSupportNumber": {
+          "type": "string",
+          "description": "Configured WhatsApp support phone number in international format"
+        },
+        "whatsappDefaultMessage": {
+          "type": "string",
+          "description": "Default greeting text for WhatsApp support"
+        },
+        "maintenanceMode": {
+          "type": "boolean",
+          "description": "Remote maintenance lock toggle"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last admin publish"
+        }
+      },
+      "required": [
+        "latestVersionCode",
+        "latestVersionName",
+        "mandatoryUpdate",
+        "whatsNew",
+        "apkDownloadUrl",
+        "announcementActive",
+        "announcementTitle",
+        "announcementMessage",
+        "voiceEnabled",
+        "whatsappEnabled",
+        "whatsappSupportNumber",
+        "whatsappDefaultMessage",
+        "maintenanceMode",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and settings"
+    },
+    "/users/{userId}/private_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PrivateApiSetting" },
+      "description": "Owner-only encrypted personal Gemini API key backup"
+    },
+    "/users/{userId}/chat_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Owner-only chat conversation threads"
+    },
+    "/users/{userId}/chat_sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Owner-only chat messages inside a conversation thread"
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppPublicConfig" },
+      "description": "Admin-managed remote config, updates, and announcements (read-only for authenticated users)"
+    }
+  }
+}

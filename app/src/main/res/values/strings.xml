@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SANAM AI</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_in_subtitle">Your intelligent Urdu, Roman Urdu &amp; English AI companion with voice, remote controls, and private Gemini API key security.</string>
+</resources>
